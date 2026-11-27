@@ -46,7 +46,7 @@ public sealed class MainViewModel : ObservableObject
         Steps = new ObservableCollection<StepViewModel>
         {
             new PreflightViewModel(ctx), new HardwareViewModel(ctx), new CompatibilityViewModel(ctx), new AcpiViewModel(ctx), new UsbMapViewModel(ctx),
-            new DownloadsViewModel(ctx), new EfiViewModel(ctx), new UsbViewModel(ctx), new BiosViewModel(ctx), new FinalViewModel(ctx)
+            new DownloadsViewModel(ctx), new EfiViewModel(ctx), new SecureBootViewModel(ctx), new UsbViewModel(ctx), new BiosViewModel(ctx), new FinalViewModel(ctx)
         };
         foreach (var s in Steps) s.StateChanged += Refresh;
         NextCommand = new RelayCommand(() => { if (Index < Steps.Count - 1) Index++; else Application.Current.Shutdown(); }, () => !Current.IsBusy && Current.CanProceed);
@@ -55,6 +55,7 @@ public sealed class MainViewModel : ObservableObject
         ToggleThemeCommand = new RelayCommand(ThemeService.Toggle);
         CopyDiagnosticsCommand = new RelayCommand(CopyDiagnostics);
         OpenLogsCommand = new RelayCommand(() => ctx.Dialogs.OpenPath(AppPaths.Logs));
+        SecureBootViewModel.OfferPendingEnrollment(ctx);
         _ = Current.OnEnterAsync();
     }
 

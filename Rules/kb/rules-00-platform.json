@@ -38,7 +38,7 @@
         "Misc.Security.ScanPolicy": 0,
         "Misc.Security.SecureBootModel": "Disabled",
         "Misc.Security.Vault": "Optional",
-        "Misc.Boot.HideAuxiliary": true,
+        "Misc.Boot.HideAuxiliary": false,
         "Misc.Boot.PickerMode": "Builtin",
         "UEFI.ConnectDrivers": true,
         "UEFI.Quirks.RequestBootVarRouting": true,

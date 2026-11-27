@@ -298,4 +298,45 @@
             <Button Content="Restart into _BIOS now" Command="{Binding RestartToBiosCommand}" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"/>
         </StackPanel>
     </DataTemplate>
+    <!-- Secure Boot step (added by Add-SecureBootStep.ps1) -->
+    <DataTemplate DataType="{x:Type vm:SecureBootViewModel}">
+        <StackPanel>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <CheckBox IsChecked="{Binding Enabled}" FontWeight="SemiBold" AutomationProperties.Name="Keep Secure Boot on"
+                              Content="Keep Secure Boot ON: sign the EFI with my own keys and install them in the BIOS"/>
+                    <TextBlock Text="Off = the normal way: the BIOS step tells you to disable Secure Boot." Foreground="{DynamicResource Brush.Muted}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+            <StackPanel Visibility="{Binding Enabled, Converter={StaticResource BoolVis}}">
+                <TextBlock Text="Firmware" Style="{StaticResource H2}"/>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding FirmwareText}" FontFamily="Cascadia Mono, Consolas" FontSize="12"/>
+                        <TextBlock Text="{Binding EfiText}" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource WarnBox}">
+                    <TextBlock Text="{Binding NextSteps}"/>
+                </Border>
+                <WrapPanel Margin="0,0,0,10">
+                    <Button Content="_Sign again" Command="{Binding SignCommand}" Style="{StaticResource PrimaryButton}"/>
+                    <Button Content="Re_fresh status" Command="{Binding RefreshCommand}"/>
+                    <Button Content="Back up _BIOS keys" Command="{Binding BackupBiosKeysCommand}"/>
+                    <Button Content="Back up my _keys…" Command="{Binding ExportKeysCommand}"/>
+                    <Button Content="Open keys _folder" Command="{Binding OpenFolderCommand}"/>
+                </WrapPanel>
+                <TextBlock Text="Install the keys" Style="{StaticResource H2}"/>
+                <WrapPanel Margin="0,0,0,10">
+                    <Button Content="Restart into BIOS for keys" Command="{Binding RestartToBiosCommand}"/>
+                    <Button Content="_Install keys now" Command="{Binding EnrollCommand}" IsEnabled="{Binding CanEnroll}"/>
+                    <Button Content="Trust an extra .efi file…" Command="{Binding TrustCommand}" IsEnabled="{Binding CanTrust}"/>
+                </WrapPanel>
+                <TextBlock Text="Before erasing Windows, click 'Back up my keys…' and save them to a second USB stick: you need them to sign future OpenCore updates. Keep them private."
+                           Foreground="{DynamicResource Brush.Muted}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                <TextBox Text="{Binding LogText, Mode=OneWay}" Style="{StaticResource Mono}" Height="220"/>
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+
 </ResourceDictionary>

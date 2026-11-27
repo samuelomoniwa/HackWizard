@@ -312,7 +312,7 @@
 		<key>Boot</key>
 		<dict>
 			<key>HideAuxiliary</key>
-			<true/>
+			<false/>
 			<key>PickerMode</key>
 			<string>Builtin</string>
 			<key>Timeout</key>

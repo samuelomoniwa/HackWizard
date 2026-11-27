@@ -146,6 +146,7 @@ public static class ConfigBuilder
         PlistPath.Set(r, "Misc.Debug.AppleDebug", new PBool(false));
         PlistPath.Set(r, "Misc.Debug.ApplePanic", new PBool(false));
         PlistPath.Set(r, "Misc.Debug.Target", new PInteger(3));
+        PlistPath.Set(r, "Misc.Boot.HideAuxiliary", new PBool(true));
         var apple = r.Dict("NVRAM").Dict("Add").Dict(AppleVendorGuid);
         apple.Set("boot-args", string.Join(' ', (apple.Str("boot-args") ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(a => !DebugBootArgs.Contains(a))));
         return r;

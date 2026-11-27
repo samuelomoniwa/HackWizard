@@ -1,0 +1,31 @@
+== .NET SDK 8.0.427
+117 rules, 32 sources, 5 macOS versions: OK
+  Determining projects to restore...
+  Restored C:\Dev\HackWizard\src\HackWizard.Downloads\HackWizard.Downloads.csproj (in 475 ms).
+  Restored C:\Dev\HackWizard\src\HackWizard.Core\HackWizard.Core.csproj (in 467 ms).
+  Restored C:\Dev\HackWizard\src\HackWizard.App\HackWizard.App.csproj (in 414 ms).
+  Restored C:\Dev\HackWizard\src\HackWizard.DiskWriter\HackWizard.DiskWriter.csproj (in 474 ms).
+  1 of 5 projects are up-to-date for restore.
+  HackWizard.Core -> C:\Dev\HackWizard\src\HackWizard.Core\bin\Release\net8.0-windows\HackWizard.Core.dll
+  HackWizard.DiskWriter -> C:\Dev\HackWizard\src\HackWizard.DiskWriter\bin\Release\net8.0-windows\HackWizard.DiskWriter.dll
+  HackWizard.Downloads -> C:\Dev\HackWizard\src\HackWizard.Downloads\bin\Release\net8.0-windows\HackWizard.Downloads.dll
+  HackWizard.Tests -> C:\Dev\HackWizard\tests\HackWizard.Tests\bin\Release\net8.0-windows\HackWizard.Tests.dll
+  HackWizard.App -> C:\Dev\HackWizard\src\HackWizard.App\bin\Release\net8.0-windows\win-x64\HackWizard.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:22.12
+  Determining projects to restore...
+  Restored C:\Dev\HackWizard\src\HackWizard.DiskWriter\HackWizard.DiskWriter.csproj (in 685 ms).
+  Restored C:\Dev\HackWizard\src\HackWizard.Downloads\HackWizard.Downloads.csproj (in 686 ms).
+  Restored C:\Dev\HackWizard\src\HackWizard.App\HackWizard.App.csproj (in 690 ms).
+  Restored C:\Dev\HackWizard\src\HackWizard.Core\HackWizard.Core.csproj (in 681 ms).
+  HackWizard.Core -> C:\Dev\HackWizard\src\HackWizard.Core\bin\Release\net8.0-windows\HackWizard.Core.dll
+  HackWizard.Downloads -> C:\Dev\HackWizard\src\HackWizard.Downloads\bin\Release\net8.0-windows\HackWizard.Downloads.dll
+  HackWizard.DiskWriter -> C:\Dev\HackWizard\src\HackWizard.DiskWriter\bin\Release\net8.0-windows\HackWizard.DiskWriter.dll
+  HackWizard.App -> C:\Dev\HackWizard\src\HackWizard.App\bin\Release\net8.0-windows\win-x64\HackWizard.dll
+  HackWizard.App -> C:\Dev\HackWizard\artifacts\publish\
+== Done: C:\Dev\HackWizard\artifacts\publish\HackWizard.exe
+   SHA-256 6B951315276EA36ECAFF83E0C7379D1714A865D643E5D335FADA7BBDB4FBD5E5

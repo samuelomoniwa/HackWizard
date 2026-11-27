@@ -18,7 +18,7 @@ public sealed class BiosViewModel : StepViewModel
         ReadLenovoCommand = new AsyncRelayCommand(ReadLenovoAsync);
         ApplyLenovoCommand = new AsyncRelayCommand<object?>(ApplyLenovoAsync);
     }
-    public override string Title => "9. Firmware (BIOS/UEFI) settings";
+    public override string Title => "10. Firmware (BIOS/UEFI) settings";
     public override string Explanation =>
         "These firmware settings must be changed before the USB will boot. The list is tailored to your PC (maker, model, CPU, laptop/desktop). " +
         "On Lenovo ThinkPads HackWizard can optionally apply supported settings through Lenovo's official WMI interface (off by default; you see every change first).";
@@ -38,13 +38,13 @@ public sealed class BiosViewModel : StepViewModel
     public override Task OnEnterAsync()
     {
         Guide = BiosGuideGenerator.Build(Ctx.Kb, Ctx.Hardware!, Ctx.Compat);
-        Settings.Clear(); foreach (var s in Guide.Settings) Settings.Add(s);
+        Settings.Clear(); foreach (var s in Guide.Settings) if (!SecureBootViewModel.HideFromBiosGuide(s.Title)) Settings.Add(s);
         _html = Path.Combine(AppPaths.Reports, "BIOS-Guide.html");
         File.WriteAllText(_html, BiosGuideGenerator.ToHtml(Guide), new UTF8Encoding(false));
         File.WriteAllBytes(Path.Combine(AppPaths.Reports, "BIOS-Guide.pdf"), SimplePdf.FromBiosGuide(Guide));
         LenovoAvailable = Ctx.Hardware!.System.Manufacturer.Equals("LENOVO", StringComparison.OrdinalIgnoreCase) && LenovoWmiBios.IsAvailable() && Guide.Settings.Any(s => s.LenovoWmi != null);
         OnPropertyChanged(nameof(Guide)); OnPropertyChanged(nameof(Header)); OnPropertyChanged(nameof(LenovoAvailable));
-        Status = "Follow the steps below after restarting into the firmware (see the final step). A copy is on the USB under Utilities.";
+        Status = "Follow the steps below after restarting into the firmware (see the final step). A copy is on the USB under Utilities." + (SecureBootViewModel.KeepSecureBootOn ? " Secure Boot: leave it ON (ignore any 'Secure Boot: Disabled' line in the printable guide)." : "");
         RaiseState();
         return Task.CompletedTask;
     }
@@ -54,7 +54,7 @@ public sealed class BiosViewModel : StepViewModel
         if (!LenovoOptIn) throw new InvalidOperationException("Tick the opt-in box first.");
         var bios = new LenovoWmiBios();
         var (plan, sup) = await Task.Run(() => (bios.Plan(Guide!.Settings), bios.SupervisorPasswordSet()), ct);
-        Changes.Clear(); foreach (var c in plan) Changes.Add(c);
+        Changes.Clear(); foreach (var c in plan) if (!SecureBootViewModel.HideFromBiosGuide(c.Title + " " + c.WmiName)) Changes.Add(c);
         Status = plan.Count == 0 ? "No supported settings were found through WMI on this BIOS — use the manual guide." :
             $"{plan.Count(c => c.NeedsChange)} setting(s) differ from the recommended value. Review, untick anything you don't want, then Apply." + (sup ? " A supervisor password is set: enter it below." : "");
     });
